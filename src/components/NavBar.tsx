@@ -5,6 +5,7 @@ export function NavBar() {
     <header className="container">
       <nav>
         <ul>
+          <li>Character catalog</li>
           <li>
             <NavLink to="/">Home</NavLink>
           </li>
