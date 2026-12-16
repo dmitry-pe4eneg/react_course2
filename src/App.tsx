@@ -1,3 +1,10 @@
+import { BrowserRouter, Route, Routes } from 'react-router';
+import List from './pages/List.tsx';
+import About from './pages/About.tsx';
+import Character from './pages/Character.tsx';
+import NotFound from './pages/NotFound.tsx';
+import MainLayout from './layouts/MainLayout.tsx';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +15,15 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<List />} />
+          <Route path="about" element={<About />} />
+          <Route path="character/:id" element={<Character />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
