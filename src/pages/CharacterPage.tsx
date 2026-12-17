@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import type { Character as CharacterType } from '../utils/interfaces.ts';
+import type { Character as CharacterType } from '../rickandmorty/interfaces.ts';
 import CharacterCard from '../components/CharacterCard.tsx';
 import { useFetch } from '../hooks/useFetch.ts';
 

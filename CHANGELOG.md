@@ -39,3 +39,11 @@
 - **Decision & justification:** Chose to clear it because the student wants to avoid showing outdated results while new data is loading.
 - **Concepts explained:** Loading state should align with the currently requested URL; request completion can update state asynchronously.
 - **TODO:** Apply this behavior in `useFetch` while addressing the lint warning.
+
+## 2026-12-17 — Defining an app-owned pagination type
+
+- **Did:** Chose to define an app-owned `Pagination` interface independently of the Rick and Morty API interfaces.
+- **Options considered:** Define the pagination shape locally in `PaginationBar` or reuse a shared type with `Info<T>`; considered type ownership, reuse, and coupling to the API model. Read the TypeScript Handbook → Object Types.
+- **Decision & justification:** Chose an independent `Pagination` interface to keep the app's type separate from the API library's `interfaces.ts`.
+- **Concepts explained:** Since API pagination metadata is nested under `info`, `Info<T>` should contain an `info` property of the pagination type rather than extend it.
+- **TODO:** Decide where the app-owned interface should live and connect it to `PaginationBar`.

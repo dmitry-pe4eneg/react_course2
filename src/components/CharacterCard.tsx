@@ -1,4 +1,4 @@
-import type { Character as CharacterType } from '../utils/interfaces';
+import type { Character as CharacterType } from '../rickandmorty/interfaces';
 export default function CharacterCard({ character }: { character: CharacterType }) {
   return (
     <article className="character-card">
@@ -7,7 +7,9 @@ export default function CharacterCard({ character }: { character: CharacterType 
       </div>
       <div className="characterCardContentWrapper">
         <div className="section">
-          <h2>{character.name}</h2>
+          <a href={`/character/${character.id}`} className="characterCardLink">
+            <h2>{character.name}</h2>
+          </a>
           <span className="status">
             <span className="statusIcon"></span>
             {character.status} - {character.species}
