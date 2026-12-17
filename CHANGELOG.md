@@ -23,3 +23,19 @@
 - **Decision & justification:** Chose the hybrid because each page and character has its own URL, while query parameters can render the same view with different state variations such as pagination or search.
 - **Concepts explained:** Query parameters represent URL state; path segments identify route paths and entities.
 - **TODO:** Implement the routing after sketching the route/component structure; decide testing strategy and Playwright E2E scope/organization.
+
+## 2026-12-17 — Handling the malformed character request
+
+- **Did:** Chose to use browser `fetch` for the character-detail request instead of `rickmortyapi`'s `getCharacter`.
+- **Options considered:** Use `fetch` for this request, replace/update the API client, or inspect the dependency further; compared consistency, dependency behavior, and scope. Checked the `rickmortyapi@2.3.0` implementation and its GitHub repository.
+- **Decision & justification:** Chose `fetch` because the student found an unanswered bug-fix PR from five months ago and concluded writing the request directly was the remaining option.
+- **Concepts explained:** The installed client formats `41` as `/41` then inserts it after another `/`, producing `/character//41`. React `StrictMode` can run effects twice in development, causing duplicate requests separately from the 404.
+- **TODO:** Student to implement the detail fetch and response/error handling; verify the URL becomes `/character/41`.
+
+## 2026-12-17 — Clearing stale data during fetches
+
+- **Did:** Chose to show no previous result while a request for a new URL is loading.
+- **Options considered:** Keep showing the previous result or clear it until the new request completes; considered whether the visible data could be stale.
+- **Decision & justification:** Chose to clear it because the student wants to avoid showing outdated results while new data is loading.
+- **Concepts explained:** Loading state should align with the currently requested URL; request completion can update state asynchronously.
+- **TODO:** Apply this behavior in `useFetch` while addressing the lint warning.

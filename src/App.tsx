@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
-import List from './pages/List.tsx';
-import About from './pages/About.tsx';
-import Character from './pages/Character.tsx';
-import NotFound from './pages/NotFound.tsx';
+import ListPage from './pages/ListPage.tsx';
+import AboutPage from './pages/AboutPage.tsx';
+import CharacterPage from './pages/CharacterPage.tsx';
+import NotFoundPage from './pages/NotFoundPage.tsx';
 import MainLayout from './layouts/MainLayout.tsx';
 
 /**
@@ -18,11 +18,11 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<MainLayout />}>
-          <Route index element={<List />} />
-          <Route path="about" element={<About />} />
-          <Route path="character/:id" element={<Character />} />
+          <Route index element={<ListPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="character/:id" element={<CharacterPage />} />
         </Route>
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
