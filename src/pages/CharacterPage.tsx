@@ -14,7 +14,7 @@ export default function CharacterPage() {
       {isLoading && <p>Loading character...</p>}
 
       {!isLoading && (!isValidId || status === 404) && (
-        <p role="alert">No character exists with ID {id}.</p>
+        <p role="alert">No character exists with ID: {id}.</p>
       )}
 
       {!isLoading && isValidId && error && status !== 404 && (

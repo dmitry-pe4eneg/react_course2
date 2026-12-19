@@ -21,36 +21,67 @@ const IDLE_STATE = {
   status: null,
 } as const;
 
+class HttpError extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'HttpError';
+    this.status = status;
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+
+function resolveHttpErrorMessage(status: number, json: unknown): string {
+  if (typeof json === 'object' && json !== null && 'error' in json && json.error !== undefined) {
+    return String(json.error);
+  }
+
+  if (status === 404) {
+    return 'Not found (404)';
+  }
+  if (status >= 400 && status < 500) {
+    return `Client error (${status})`;
+  }
+  if (status >= 500 && status < 600) {
+    return `Server error (${status})`;
+  }
+
+  return `Request failed with status ${status}`;
+}
+
 async function fetchJson<T>(url: string, signal: AbortSignal): Promise<FetchResult<T> | null> {
   try {
     const response = await fetch(url, { signal });
     let json: unknown = null;
+    let error: string | null = null;
     try {
       json = await response.json();
     } catch {
       json = null;
+      error = 'Wrong format';
     }
 
-    const apiError: string | null = response.ok
-      ? null
-      : typeof json === 'object' && json !== null && 'error' in json && json.error !== undefined
-        ? String(json.error)
-        : `Request failed with status ${response.status}`;
+    if (!response.ok) {
+      throw new HttpError(resolveHttpErrorMessage(response.status, json), response.status);
+    }
 
     return {
       url,
       data: json as T,
-      error: apiError,
+      error: error,
       status: response.status,
     };
   } catch (err: unknown) {
-    console.log(`error :`);
-    console.log(err);
     if (err instanceof DOMException && err.name === 'AbortError') {
       return null;
     }
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    return { url, data: null, error: message, status: null };
+
+    return {
+      url,
+      data: null,
+      error: err instanceof Error ? err.message : 'Unknown error',
+      status: err instanceof HttpError ? err.status : null,
+    };
   }
 }
 
@@ -76,7 +107,7 @@ export function useFetch<T>(url: string | null): FetchState<T> {
     return IDLE_STATE;
   }
   if (result === null || result.url !== url) {
-    return { ...IDLE_STATE, data: result?.data ?? null, isLoading: true };
+    return { ...IDLE_STATE, data: null, isLoading: true };
   }
   return {
     data: result.data,
