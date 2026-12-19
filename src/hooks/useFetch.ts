@@ -24,17 +24,28 @@ const IDLE_STATE = {
 async function fetchJson<T>(url: string, signal: AbortSignal): Promise<FetchResult<T> | null> {
   try {
     const response = await fetch(url, { signal });
-    if (!response.ok) {
-      return {
-        url,
-        data: null,
-        error: `Request failed with status ${response.status}`,
-        status: response.status,
-      };
+    let json: unknown = null;
+    try {
+      json = await response.json();
+    } catch {
+      json = null;
     }
-    const json: unknown = await response.json();
-    return { url, data: json as T, error: null, status: response.status };
+
+    const apiError: string | null = response.ok
+      ? null
+      : typeof json === 'object' && json !== null && 'error' in json && json.error !== undefined
+        ? String(json.error)
+        : `Request failed with status ${response.status}`;
+
+    return {
+      url,
+      data: json as T,
+      error: apiError,
+      status: response.status,
+    };
   } catch (err: unknown) {
+    console.log(`error :`);
+    console.log(err);
     if (err instanceof DOMException && err.name === 'AbortError') {
       return null;
     }
@@ -52,9 +63,9 @@ export function useFetch<T>(url: string | null): FetchState<T> {
     }
     const controller = new AbortController();
 
-    void fetchJson<T>(url, controller.signal).then((next) => {
-      if (next !== null && !controller.signal.aborted) {
-        setResult(next);
+    void fetchJson<T>(url, controller.signal).then((res) => {
+      if (res !== null && !controller.signal.aborted) {
+        setResult(res);
       }
     });
 

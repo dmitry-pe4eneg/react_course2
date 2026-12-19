@@ -21,7 +21,7 @@ export default function CharacterPage() {
         <p role="alert">Failed to load character: {error}</p>
       )}
 
-      {character && !isLoading && <CharacterCard character={character} />}
+      {character && !isLoading && <CharacterCard character={character} isLink={true} />}
     </div>
   );
 }

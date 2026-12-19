@@ -9,12 +9,12 @@ export default function PaginationBar({ info }: { info: PaginationInfo | undefin
         </p>
         {info?.prev_page && (
           <p>
-            <a href={`?page=${info.prev_page}`}>Prev</a>
+            <a href={info.prev_page}>Prev</a>
           </p>
         )}
         {info?.next_page && (
           <p>
-            <a href={`?page=${info.next_page}`}>Next</a>
+            <a href={info.next_page}>Next</a>
           </p>
         )}
       </div>

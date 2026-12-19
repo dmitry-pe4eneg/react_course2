@@ -21,8 +21,8 @@ export function App() {
           <Route index element={<ListPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="character/:id" element={<CharacterPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

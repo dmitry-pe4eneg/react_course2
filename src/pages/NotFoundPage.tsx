@@ -1,7 +1,7 @@
 export default function NotFoundPage() {
   return (
     <div className="not-found">
-      <h1>Page Not Found</h1>
+      <h1>404: No bugs here, just empty space.</h1>
     </div>
   );
 }
