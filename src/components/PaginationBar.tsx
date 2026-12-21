@@ -1,6 +1,7 @@
 import type { PaginationInfo, QueryValues } from '../interfaces';
 import type { ReactNode } from 'react';
 import { buildQueryString } from '../rickandmorty/rickandmorty';
+import { Link } from 'react-router';
 
 function renderPageButtons(
   queryParams: QueryValues,
@@ -8,7 +9,6 @@ function renderPageButtons(
   maxVisible = 5,
 ): ReactNode {
   if (totalPages < 2) return null;
-
   const current = queryParams.page;
   const visibleCount = Math.min(totalPages, maxVisible);
 
@@ -22,30 +22,32 @@ function renderPageButtons(
   for (let i = 0; i < visibleCount; i++) {
     pages.push(start + i);
   }
-
-  const go = (page: number) => {
-    window.location.assign(buildQueryString({ ...queryParams, page }));
-  };
-
+  const toPage = (page: number) => buildQueryString({ ...queryParams, page });
   return (
     <>
-      <button type="button" disabled={current <= 1} onClick={() => go(current - 1)}>
-        Prev
-      </button>
-      {pages.map((page) => (
-        <button
-          key={page}
-          type="button"
-          disabled={page === current}
-          aria-current={page === current ? 'page' : undefined}
-          onClick={() => go(page)}
-        >
-          {page}
-        </button>
-      ))}
-      <button type="button" disabled={current >= totalPages} onClick={() => go(current + 1)}>
-        Next
-      </button>
+      {current <= 1 ? (
+        <span aria-disabled="true">Prev</span>
+      ) : (
+        <Link to={toPage(current - 1)}>Prev</Link>
+      )}
+
+      {pages.map((page) =>
+        page === current ? (
+          <span key={page} aria-current="page">
+            {page}
+          </span>
+        ) : (
+          <Link key={page} to={toPage(page)}>
+            {page}
+          </Link>
+        ),
+      )}
+
+      {current >= totalPages ? (
+        <span aria-disabled="true">Next</span>
+      ) : (
+        <Link to={toPage(current + 1)}>Next</Link>
+      )}
     </>
   );
 }

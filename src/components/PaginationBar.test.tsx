@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import type { PaginationInfo } from '../interfaces';
 import PaginationBar from './PaginationBar';
 
@@ -24,41 +25,45 @@ describe('PaginationBar', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('renders count, current page, no page buttons in case if totalPages < 2', () => {
+  it('renders count, current page, no page links in case if totalPages < 2', () => {
     render(<PaginationBar info={paginationInfo({ count: 1, pages: 1 })} />);
     expect(screen.getByText('Count: 1')).toBeVisible();
     expect(screen.getByText('Page: 1 / 1')).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Prev' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '1' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Prev' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '1' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Next' })).not.toBeInTheDocument();
   });
 
-  it('page 1: disables Prev, enables Next, page 3 in, page 6 out', () => {
+  it('page 1: hides Prev link, shows Next link, page 3 in, page 8 out', () => {
     render(
-      <PaginationBar
-        info={paginationInfo({
-          pages: 10,
-          queryParams: { ...paginationInfo().queryParams, page: 1 },
-        })}
-      />,
+      <MemoryRouter>
+        <PaginationBar
+          info={paginationInfo({
+            pages: 10,
+            queryParams: { ...paginationInfo().queryParams, page: 1 },
+          })}
+        />
+      </MemoryRouter>,
     );
-
-    expect(screen.getByRole('button', { name: 'Prev' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: '3' })).toBeVisible();
-    expect(screen.queryByRole('button', { name: '8' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Prev' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/?page=2');
+    expect(screen.getByRole('link', { name: '3' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: '8' })).not.toBeInTheDocument();
   });
 
-  it('last page: enables Prev, disables Next', () => {
+  it('last page: shows Prev link, hides Next link', () => {
     render(
-      <PaginationBar
-        info={paginationInfo({
-          pages: 6,
-          queryParams: { ...paginationInfo().queryParams, page: 6 },
-        })}
-      />,
+      <MemoryRouter>
+        <PaginationBar
+          info={paginationInfo({
+            pages: 6,
+            queryParams: { ...paginationInfo().queryParams, page: 6 },
+          })}
+        />
+      </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: 'Prev' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+
+    expect(screen.getByRole('link', { name: 'Prev' })).toHaveAttribute('href', '/?page=5');
+    expect(screen.queryByRole('link', { name: 'Next' })).not.toBeInTheDocument();
   });
 });

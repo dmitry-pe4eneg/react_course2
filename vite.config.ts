@@ -18,7 +18,7 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/react_course2/',
+  //base: '/react_course2/routing/',
   plugins: [react()],
   test: {
     globals: true,
