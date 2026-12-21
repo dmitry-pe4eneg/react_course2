@@ -1,4 +1,5 @@
 import type { Character as CharacterType } from '../rickandmorty/interfaces';
+import { Link } from 'react-router';
 export default function CharacterCard({
   character,
   isLink = true,
@@ -14,9 +15,9 @@ export default function CharacterCard({
       <div className="characterCardContentWrapper">
         <div className="section">
           {isLink ? (
-            <a href={`/character/${character.id}`} className="characterCardLink">
+            <Link to={`/character/${character.id}`} className="characterCardLink">
               <h2>{character.name}</h2>
-            </a>
+            </Link>
           ) : (
             <h2>{character.name}</h2>
           )}

@@ -15,7 +15,7 @@ import MainLayout from './layouts/MainLayout.tsx';
  */
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/react_course2/">
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<ListPage />} />
