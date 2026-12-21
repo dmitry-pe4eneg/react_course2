@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import type { Character as CharacterType } from '../rickandmorty/interfaces';
 import CharacterCard from './CharacterCard';
+import { MemoryRouter } from 'react-router';
 
 function createCharacter(overrides: Partial<CharacterType> = {}): CharacterType {
   return {
@@ -33,7 +34,11 @@ describe('CharacterCard', () => {
       image: 'https://example.com/morty.png',
     });
 
-    render(<CharacterCard character={character} />);
+    render(
+      <MemoryRouter>
+        <CharacterCard character={character} />
+      </MemoryRouter>,
+    );
 
     const article = screen.getByRole('article');
     expect(article).toHaveClass('character-card');
@@ -65,7 +70,11 @@ describe('CharacterCard', () => {
 
   it('handles empty optional type field cleanly', () => {
     const character = createCharacter({ type: '' });
-    render(<CharacterCard character={character} />);
+    render(
+      <MemoryRouter>
+        <CharacterCard character={character} />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('Type:').parentElement).toHaveTextContent('Type:');
   });
 });

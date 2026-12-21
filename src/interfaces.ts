@@ -1,3 +1,5 @@
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/u, '');
+
 export interface PaginationInfo {
   count: number;
   pages: number;

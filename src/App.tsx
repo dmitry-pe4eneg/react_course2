@@ -4,6 +4,7 @@ import AboutPage from './pages/AboutPage.tsx';
 import CharacterPage from './pages/CharacterPage.tsx';
 import NotFoundPage from './pages/NotFoundPage.tsx';
 import MainLayout from './layouts/MainLayout.tsx';
+import { BASE } from './interfaces.ts';
 
 /**
  * Placeholder starting point.
@@ -15,7 +16,7 @@ import MainLayout from './layouts/MainLayout.tsx';
  */
 export function App() {
   return (
-    <BrowserRouter basename="/react_course2/">
+    <BrowserRouter basename={BASE}>
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<ListPage />} />
