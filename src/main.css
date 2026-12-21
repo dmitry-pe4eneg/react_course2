@@ -44,7 +44,7 @@ header nav a.active {
   font-weight: 600;
 }
 
-.list > h1 {
+h1 {
   font-size: 1.35rem;
   margin: 0 0 0.6rem;
 }
@@ -277,12 +277,6 @@ form[aria-label='Filter characters'] button {
   margin-bottom: 0.75rem;
 }
 
-.character > h1,
-.character-header h1 {
-  font-size: 1.35rem;
-  margin: 0;
-}
-
 .back-link {
   font-size: 0.85rem;
   text-decoration: none;
@@ -355,4 +349,49 @@ form[aria-label='Filter characters'] button {
 
 .demo-details-link {
   cursor: pointer;
+}
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pagination-bar p,
+.pagination-bar button {
+  margin-bottom: 0;
+}
+
+.pagination-bar button {
+  width: auto;
+}
+.loader-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: var(--pico-border-width, 1px) solid var(--pico-muted-border-color, #cbd5e1);
+  border-radius: var(--pico-border-radius, 0.375rem);
+  background: var(--pico-card-background-color, transparent);
+}
+
+.loader-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--pico-muted-border-color, #cbd5e1);
+  border-top-color: var(--pico-primary, #0172ad);
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.loader-close {
+  margin-left: auto;
+  padding: 0.15rem 0.5rem;
+  line-height: 1.2;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

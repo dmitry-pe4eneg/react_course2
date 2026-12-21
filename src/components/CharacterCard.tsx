@@ -31,7 +31,7 @@ export default function CharacterCard({
         </div>
         <div className="section">
           <span className="text-gray">Type:</span>
-          {character.type}
+          {character.type || 'N/A'}
         </div>
         <div className="section">
           <span className="text-gray">Gender:</span>

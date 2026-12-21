@@ -1,9 +1,10 @@
 export interface PaginationInfo {
   count: number;
   pages: number;
-  current_page: number;
-  next_page: string;
-  prev_page: string;
+  queryParams: QueryValues;
+  //current_page: number;
+  // next_page: string;
+  // prev_page: string;
 }
 
 export type CharacterStatus = 'Alive' | 'Dead' | 'unknown';
@@ -18,4 +19,4 @@ export interface QueryValues {
   gender: CharacterGender | '';
 }
 
-export const CHARACTER_URL = 'https://rickandmortyapi.com/api/character/' as const;
+export const CHARACTER_URL = 'https://rickandmortyapi.com/api/character' as const;

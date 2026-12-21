@@ -41,7 +41,7 @@ export function buildQueryString(params: QueryValues, modifierPrevNext: number =
     }
   }
 
-  return '?' + query.toString();
+  return '/?' + query.toString();
 }
 
 function parseStatus(value: string | null): CharacterStatus | '' {

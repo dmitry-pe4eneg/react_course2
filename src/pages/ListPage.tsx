@@ -6,28 +6,24 @@ import { CHARACTER_URL, type PaginationInfo } from '../interfaces.ts';
 import { SearchBar } from '../components/SearchBar.tsx';
 import { buildQueryParams, buildQueryString } from '../rickandmorty/rickandmorty.ts';
 import { useSearchParams } from 'react-router';
+import { Loader } from '../components/Loader.tsx';
 
 export default function ListPage() {
   const [searchParams] = useSearchParams();
   const queryParams = buildQueryParams(searchParams);
   const url = CHARACTER_URL + buildQueryString(queryParams);
   const { data, isLoading, error, status } = useFetch<InfoType<CharacterType[]>>(url);
-  console.log(data?.info);
-  console.log(`error: ${error} stat: ${status}`);
   const paginationInfo: PaginationInfo | undefined = data?.info
     ? {
         count: data?.info?.count,
         pages: data?.info?.pages,
-        current_page: queryParams.page,
-        next_page: data.info.next ? buildQueryString(queryParams, 1) : '',
-        prev_page: data.info.prev ? buildQueryString(queryParams, -1) : '',
+        queryParams: queryParams,
       }
     : undefined;
-  console.log(paginationInfo);
   return (
     <div className="list">
       <h1>List page</h1>
-      {isLoading && <p>Loading character...</p>}
+      {isLoading && <Loader />}
       {!isLoading && error && status === 404 && (
         <p role="alert">No matching characters found: {error}</p>
       )}
