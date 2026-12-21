@@ -15,14 +15,10 @@ export default function CharacterCard({
         <div className="section">
           {isLink ? (
             <a href={`/character/${character.id}`} className="characterCardLink">
-              <h2>
-                {character.name} | ID: {character.id}
-              </h2>
+              <h2>{character.name}</h2>
             </a>
           ) : (
-            <h2>
-              {character.name} | ID: {character.id}
-            </h2>
+            <h2>{character.name}</h2>
           )}
           <span className="status">
             <span className="statusIcon" data-status={character.status}></span>
