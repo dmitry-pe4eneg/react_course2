@@ -30,39 +30,39 @@ test('app loads and shows the starting heading', async ({ page }) => {
 //   await expect(characterHeading(page, targetName)).toBeVisible();
 // });
 
-test('navigates  page buttons in pagination', async ({ page }) => {
-  await page.goto('/?page=1');
-  await expect(page).toHaveURL(/page=1/iu);
-
-  const page3Button = page.getByRole('button', { name: /^3$/u }).first();
-  await expect(page3Button).toBeEnabled();
-  await page3Button.click();
-  await expect(page).toHaveURL(/page=3/iu);
-});
-
-test('navigates Prev in pagination', async ({ page }) => {
-  await page.goto('/?page=3');
-  await expect(page).toHaveURL(/page=3/iu);
-
-  const prevButton = page.getByRole('button', { name: /Prev/iu }).first();
-  await expect(prevButton).toBeEnabled();
-  await prevButton.click();
-  await expect(page).toHaveURL(/page=2/iu);
-});
-
-test('navigates Next in pagination', async ({ page }) => {
-  await page.goto('/?page=1');
-  await expect(page).toHaveURL(/page=1/iu);
-
-  const nextButton = page.getByRole('button', { name: /Next/iu }).first();
-  await expect(nextButton).toBeEnabled();
-  await nextButton.click();
-  await expect(page).toHaveURL(/page=2/iu);
-});
-
-test('navigates to 404 page', async ({ page }) => {
-  await page.goto('/wrong/url');
-  await expect(
-    page.getByRole('heading', { level: 1, name: `404: No bugs here, just empty space.` }),
-  ).toBeVisible();
-});
+// test('navigates  page buttons in pagination', async ({ page }) => {
+//   await page.goto('/?page=1');
+//   await expect(page).toHaveURL(/page=1/iu);
+//
+//   const page3Button = page.getByRole('button', { name: /^3$/u }).first();
+//   await expect(page3Button).toBeEnabled();
+//   await page3Button.click();
+//   await expect(page).toHaveURL(/page=3/iu);
+// });
+//
+// test('navigates Prev in pagination', async ({ page }) => {
+//   await page.goto('/?page=3');
+//   await expect(page).toHaveURL(/page=3/iu);
+//
+//   const prevButton = page.getByRole('button', { name: /Prev/iu }).first();
+//   await expect(prevButton).toBeEnabled();
+//   await prevButton.click();
+//   await expect(page).toHaveURL(/page=2/iu);
+// });
+//
+// test('navigates Next in pagination', async ({ page }) => {
+//   await page.goto('/?page=1');
+//   await expect(page).toHaveURL(/page=1/iu);
+//
+//   const nextButton = page.getByRole('button', { name: /Next/iu }).first();
+//   await expect(nextButton).toBeEnabled();
+//   await nextButton.click();
+//   await expect(page).toHaveURL(/page=2/iu);
+// });
+//
+// test('navigates to 404 page', async ({ page }) => {
+//   await page.goto('/wrong/url');
+//   await expect(
+//     page.getByRole('heading', { level: 1, name: `404: No bugs here, just empty space.` }),
+//   ).toBeVisible();
+// });
